@@ -1,20 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A Little Surprise ♡</title>
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Romantic serif display + modern body typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
+  <!-- Romantic editorial serif, handwritten script, and clean sans fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -41,9 +38,9 @@
     :root {
       --bg-top: #fff9f7;
       --bg-mid: #fdeef2;
-      --bg-bot: #f9dfe6;
-      --card-bg: rgba(255, 252, 251, 0.78);
-      --card-border: rgba(214, 143, 160, 0.28);
+      --bg-bot: #f8dce4;
+      --card-bg: rgba(255, 252, 251, 0.82);
+      --card-border: rgba(214, 143, 160, 0.3);
       --ink: #432c33;
       --muted: #7c5c66;
       --accent: #cf6b84;
@@ -55,9 +52,9 @@
       color: var(--ink);
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(255, 224, 232, 0.92), transparent 46%),
-        radial-gradient(circle at 86% 22%, rgba(255, 241, 235, 0.95), transparent 48%),
-        radial-gradient(circle at 50% 95%, rgba(246, 196, 207, 0.55), transparent 55%),
+        radial-gradient(circle at 14% 12%, rgba(255, 224, 232, 0.94), transparent 46%),
+        radial-gradient(circle at 86% 20%, rgba(255, 243, 236, 0.95), transparent 50%),
+        radial-gradient(circle at 50% 96%, rgba(244, 190, 204, 0.58), transparent 56%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       overflow-x: clip;
       overflow-y: auto;
@@ -68,7 +65,7 @@
       overscroll-behavior-y: auto;
     }
 
-    /* Soft paper grain overlay for Pinterest/editorial warmth */
+    /* Subtle editorial paper grain */
     .paper-grain {
       background-image: radial-gradient(rgba(133, 74, 90, 0.045) 0.75px, transparent 0.75px);
       background-size: 18px 18px;
@@ -80,15 +77,17 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--card-border);
       box-shadow:
-        0 24px 60px -24px rgba(145, 72, 92, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        0 26px 64px -24px rgba(145, 72, 92, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
     }
 
-    /* Screen transitions */
+    /* Smooth screen transitions */
     .screen {
       opacity: 0;
       transform: translateY(18px) scale(0.99);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
     .screen.hidden {
@@ -101,7 +100,7 @@
       pointer-events: auto;
     }
 
-    /* Gentle horizontal shake for wrong name */
+    /* Gentle horizontal shake for failed authentication */
     @keyframes gentleShake {
       0%, 100% { transform: translateX(0); }
       18% { transform: translateX(-8px); }
@@ -114,63 +113,63 @@
       animation: gentleShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
     }
 
-    /* Breathing glow behind hero flowers */
+    /* Breathing aura behind illustrations */
     @keyframes breatheGlow {
       0%, 100% { transform: scale(0.94); opacity: 0.55; }
-      50% { transform: scale(1.08); opacity: 0.9; }
+      50% { transform: scale(1.09); opacity: 0.92; }
     }
     .glow-breathe {
-      animation: breatheGlow 4.2s ease-in-out infinite;
+      animation: breatheGlow 4.4s ease-in-out infinite;
     }
 
-    /* Subtle float for cute illustrations */
+    /* Soft floating motion */
     @keyframes softFloat {
       0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
       50% { transform: translateY(-8px) rotate(1.6deg); }
     }
     .soft-float {
-      animation: softFloat 4.4s ease-in-out infinite;
+      animation: softFloat 4.5s ease-in-out infinite;
       transform-origin: 70px 128px;
     }
 
-    /* Gentle breeze sway for hero & bouquet after blooming */
+    /* Gentle breeze sway for bouquet */
     @keyframes breezeSway {
       0%, 100% { transform: rotate(-1.1deg) translateY(0px); }
       50% { transform: rotate(1.35deg) translateY(-3px); }
     }
     .breeze-sway {
       animation: breezeSway 6.2s ease-in-out infinite;
-      transform-origin: 210px 410px;
+      transform-origin: 210px 412px;
     }
 
-    /* Organic petal unfurl for Screen 2 tulip */
+    /* Tulip unfurl animation */
     @keyframes tulipUnfurl {
-      0% { transform: scale(0.86) translateY(6px); opacity: 0.7; }
-      55% { transform: scale(1.04) translateY(-3px); opacity: 1; }
+      0% { transform: scale(0.84) translateY(8px); opacity: 0.65; }
+      58% { transform: scale(1.05) translateY(-3px); opacity: 1; }
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
     .tulip-unfurl {
-      animation: tulipUnfurl 1.4s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+      animation: tulipUnfurl 1.35s cubic-bezier(0.22, 1.28, 0.36, 1) both;
       transform-origin: 70px 124px;
     }
 
     /* Dewdrop shimmer */
     @keyframes dewShimmer {
-      0%, 100% { opacity: 0.55; transform: scale(0.95); }
-      50% { opacity: 1; transform: scale(1.12); }
+      0%, 100% { opacity: 0.55; transform: scale(0.94); }
+      50% { opacity: 1; transform: scale(1.15); }
     }
     .dew-shimmer {
       animation: dewShimmer 3.1s ease-in-out infinite;
     }
 
-    /* Physics-inspired staggered SVG bouquet bloom */
+    /* Staggered physics-like bouquet bloom */
     .bloom-stem {
       opacity: 0;
-      transform: scale(0.22) translateY(34px);
+      transform: scale(0.2) translateY(36px);
       transform-box: fill-box;
       transform-origin: bottom center;
       transition:
-        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
         transform 1.15s cubic-bezier(0.18, 1.32, 0.28, 1);
     }
     .bouquet-bloomed .bloom-stem {
@@ -187,7 +186,7 @@
     .bouquet-bloomed .stem-8 { transition-delay: 0.92s; }
     .bouquet-bloomed .stem-9 { transition-delay: 1.04s; }
 
-    /* 3D-like floating petals & bokeh sparkles */
+    /* Ambient 3D-like falling petals */
     @keyframes petalFall3D {
       0% {
         transform: translate3d(0, -12vh, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.8);
@@ -209,6 +208,7 @@
       animation: petalFall3D var(--dur, 11s) linear var(--delay, 0s) infinite;
     }
 
+    /* Twinkling bokeh sparkles */
     @keyframes sparkleTwinkle {
       0%, 100% { opacity: 0.12; transform: scale(0.65) rotate(0deg); }
       50% { opacity: 0.98; transform: scale(1.32) rotate(45deg); }
@@ -220,24 +220,137 @@
       animation: sparkleTwinkle var(--twinkle, 3.2s) ease-in-out var(--delay, 0s) infinite;
     }
 
-    /* Polaroid photo pop-up & handwritten note reveal */
-    @keyframes photoPopIn {
-      0% { opacity: 0; transform: translateY(22px) scale(0.84) rotate(-5deg); }
-      65% { opacity: 1; transform: translateY(-4px) scale(1.03) rotate(-1.5deg); }
-      100% { opacity: 1; transform: translateY(0) scale(1) rotate(-2deg); }
-    }
-    .photo-pop-active .polaroid-pop {
-      animation: photoPopIn 0.85s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
-    }
-
+    /* Handwritten note & keepsake reveal */
     @keyframes noteFadeUp {
-      0% { opacity: 0; transform: translateY(14px); }
-      100% { opacity: 1; transform: translateY(0); }
+      0% { opacity: 0; transform: translateY(18px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .photo-pop-active .handwritten-note {
-      animation: noteFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    .note-pop-active .handwritten-note {
+      animation: noteFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+    /* =================================================================== */
+    /* SENDER & RECEIVER NAME LOCKUP ANIMATIONS (SCREEN 5)                 */
+    /* =================================================================== */
+    @keyframes drawCalligraphy {
+      0% {
+        stroke-dashoffset: var(--dash-len, 360);
+        opacity: 0.25;
+      }
+      18% {
+        opacity: 1;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+
+    @keyframes nameEntranceLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-18px) translateY(8px) scale(0.92);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes nameEntranceRight {
+      0% {
+        opacity: 0;
+        transform: translateX(18px) translateY(8px) scale(0.92);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes motifBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.25) rotate(-25deg);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.18) rotate(6deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes nameGlowFloatLeft {
+      0%, 100% {
+        transform: translateY(0px);
+        text-shadow: 0 0 14px rgba(216, 117, 142, 0.16);
+      }
+      50% {
+        transform: translateY(-3px);
+        text-shadow: 0 0 24px rgba(216, 117, 142, 0.36);
+      }
+    }
+
+    @keyframes nameGlowFloatRight {
+      0%, 100% {
+        transform: translateY(0px);
+        text-shadow: 0 0 14px rgba(185, 76, 105, 0.16);
+      }
+      50% {
+        transform: translateY(-3px);
+        text-shadow: 0 0 24px rgba(185, 76, 105, 0.36);
+      }
+    }
+
+    @keyframes motifPulse {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 6px rgba(207, 107, 132, 0.35));
+      }
+      50% {
+        transform: scale(1.12) rotate(3deg);
+        filter: drop-shadow(0 0 14px rgba(207, 107, 132, 0.65));
+      }
+    }
+
+    .name-lockup .calligraphy-path {
+      stroke-dasharray: var(--dash-len, 360);
+      stroke-dashoffset: var(--dash-len, 360);
+      opacity: 0;
+    }
+    .name-lockup .sender-name-anim,
+    .name-lockup .receiver-name-anim,
+    .name-lockup .motif-anim {
+      opacity: 0;
+    }
+
+    .name-lockup.is-playing .calligraphy-path {
+      animation: drawCalligraphy 1.45s cubic-bezier(0.22, 1, 0.36, 1) var(--path-delay, 0.1s) forwards;
+    }
+    .name-lockup.is-playing .sender-name-anim {
+      animation:
+        nameEntranceLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards,
+        nameGlowFloatLeft 4.2s ease-in-out 1.15s infinite;
+    }
+    .name-lockup.is-playing .receiver-name-anim {
+      animation:
+        nameEntranceRight 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards,
+        nameGlowFloatRight 4.2s ease-in-out 1.4s infinite;
+    }
+    .name-lockup.is-playing .motif-anim {
+      animation:
+        motifBloom 0.72s cubic-bezier(0.22, 1.35, 0.36, 1) 0.52s forwards,
+        motifPulse 3.1s ease-in-out 1.3s infinite;
+    }
+
+    /* Lined stationery paper */
     .stationery-paper {
       background:
         repeating-linear-gradient(
@@ -257,23 +370,17 @@
   <div id="ambientLayer" class="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
 
   <!-- Discreet top-right Edit Gift gear button -->
-  <button
-    id="openEditBtn"
-    type="button"
-    title="Edit Gift"
-    aria-label="Edit Gift settings"
-    class="fixed top-3.5 right-3.5 z-40 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/80 hover:bg-white text-[#6e4c56] border border-[#d68fa0]/35 shadow-sm backdrop-blur-md transition active:scale-95 text-xs font-medium"
-  >
+  <button id="openEditBtn" type="button" title="Edit Gift" aria-label="Edit Gift settings" class="fixed top-3.5 right-3.5 z-40 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/80 hover:bg-white text-[#6e4c56] border border-[#d68fa0]/35 shadow-sm backdrop-blur-md transition active:scale-95 text-xs font-medium">
     <svg class="w-4 h-4 text-[#b4536b]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
     </svg>
     <span>Edit Gift</span>
   </button>
 
   <main class="relative z-10 w-full max-w-2xl mx-auto">
     <!-- =================================================================== -->
-    <!-- SCREEN 1: SECRET NAME ACCESS                                        -->
+    <!-- SCREEN 1: SECRET ACCESS (RECIPIENT LOCK)                            -->
     <!-- =================================================================== -->
     <section id="screen1" class="screen is-active gift-card rounded-[2rem] px-6 py-9 sm:px-10 sm:py-12 text-center">
       <p class="text-[11px] uppercase tracking-[0.26em] text-[#a94a64] font-medium mb-2">
@@ -286,39 +393,39 @@
         Someone has prepared a little surprise for you.
       </p>
 
-      <!-- Animated pink rose illustration -->
+      <!-- Fresh animated pink rose SVG -->
       <div class="relative mx-auto my-7 w-40 h-40 flex items-center justify-center">
         <div class="glow-breathe absolute inset-1 rounded-full bg-gradient-to-tr from-[#f7b8c8]/75 via-[#ffe6ec]/90 to-white blur-xl"></div>
         <svg class="soft-float relative z-10 w-32 h-32 drop-shadow-md" viewBox="0 0 140 140" fill="none" aria-hidden="true">
           <defs>
             <radialGradient id="s1RoseOuter" cx="35%" cy="25%" r="72%">
-              <stop offset="0%" stop-color="#ffd9e2" />
-              <stop offset="48%" stop-color="#eb8ca4" />
-              <stop offset="100%" stop-color="#b94c69" />
+              <stop offset="0%" stop-color="#ffd9e2"></stop>
+              <stop offset="48%" stop-color="#eb8ca4"></stop>
+              <stop offset="100%" stop-color="#b94c69"></stop>
             </radialGradient>
             <radialGradient id="s1RoseInner" cx="42%" cy="32%" r="65%">
-              <stop offset="0%" stop-color="#fff4f7" />
-              <stop offset="55%" stop-color="#f2a2b7" />
-              <stop offset="100%" stop-color="#c95b78" />
+              <stop offset="0%" stop-color="#fff4f7"></stop>
+              <stop offset="55%" stop-color="#f2a2b7"></stop>
+              <stop offset="100%" stop-color="#c95b78"></stop>
             </radialGradient>
             <linearGradient id="s1Leaf" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#a2c4a8" />
-              <stop offset="100%" stop-color="#648a6d" />
+              <stop offset="0%" stop-color="#a2c4a8"></stop>
+              <stop offset="100%" stop-color="#648a6d"></stop>
             </linearGradient>
           </defs>
-          <path d="M70 130 C69 102, 71 80, 70 62" stroke="#6a8f73" stroke-width="4.5" stroke-linecap="round" />
-          <path d="M70 103 C47 99, 36 82, 44 71 C58 75, 67 87, 70 103 Z" fill="url(#s1Leaf)" />
-          <path d="M48 77 C55 84, 62 92, 68 100" stroke="#d7ebd9" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
-          <path d="M70 96 C93 92, 104 75, 96 64 C82 68, 73 80, 70 96 Z" fill="url(#s1Leaf)" />
-          <path d="M92 70 C85 77, 78 85, 72 93" stroke="#d7ebd9" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
-          <path d="M70 22 C47 22, 33 41, 41 62 C47 76, 60 80, 70 80 C80 80, 93 76, 99 62 C107 41, 93 22, 70 22 Z" fill="url(#s1RoseOuter)" />
-          <path d="M43 44 C38 63, 52 77, 70 78 C61 62, 59 47, 70 34 C57 32, 48 37, 43 44 Z" fill="url(#s1RoseInner)" opacity="0.88" />
-          <path d="M97 44 C102 63, 88 77, 70 78 C79 62, 81 47, 70 34 C83 32, 92 37, 97 44 Z" fill="#d9728d" opacity="0.85" />
-          <path d="M54 46 C58 55, 62 63, 66 71" stroke="#fff3f6" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
-          <path d="M86 46 C82 55, 78 63, 74 71" stroke="#fff3f6" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
-          <path d="M70 37 C57 40, 54 57, 65 67 C72 73, 81 68, 82 58 C83 50, 75 45, 70 50" stroke="#fff6f8" stroke-width="2.5" stroke-linecap="round" />
-          <ellipse class="dew-shimmer" cx="53" cy="56" rx="4.2" ry="2.7" transform="rotate(-24 53 56)" fill="#ffffff" />
-          <circle cx="51.8" cy="55.1" r="1.1" fill="#fff9fb" />
+          <path d="M70 130 C69 102, 71 80, 70 62" stroke="#6a8f73" stroke-width="4.5" stroke-linecap="round"></path>
+          <path d="M70 103 C47 99, 36 82, 44 71 C58 75, 67 87, 70 103 Z" fill="url(#s1Leaf)"></path>
+          <path d="M48 77 C55 84, 62 92, 68 100" stroke="#d7ebd9" stroke-width="1.2" stroke-linecap="round" opacity="0.65"></path>
+          <path d="M70 96 C93 92, 104 75, 96 64 C82 68, 73 80, 70 96 Z" fill="url(#s1Leaf)"></path>
+          <path d="M92 70 C85 77, 78 85, 72 93" stroke="#d7ebd9" stroke-width="1.2" stroke-linecap="round" opacity="0.65"></path>
+          <path d="M70 22 C47 22, 33 41, 41 62 C47 76, 60 80, 70 80 C80 80, 93 76, 99 62 C107 41, 93 22, 70 22 Z" fill="url(#s1RoseOuter)"></path>
+          <path d="M43 44 C38 63, 52 77, 70 78 C61 62, 59 47, 70 34 C57 32, 48 37, 43 44 Z" fill="url(#s1RoseInner)" opacity="0.88"></path>
+          <path d="M97 44 C102 63, 88 77, 70 78 C79 62, 81 47, 70 34 C83 32, 92 37, 97 44 Z" fill="#d9728d" opacity="0.85"></path>
+          <path d="M54 46 C58 55, 62 63, 66 71" stroke="#fff3f6" stroke-width="1.1" stroke-linecap="round" opacity="0.55"></path>
+          <path d="M86 46 C82 55, 78 63, 74 71" stroke="#fff3f6" stroke-width="1.1" stroke-linecap="round" opacity="0.55"></path>
+          <path d="M70 37 C57 40, 54 57, 65 67 C72 73, 81 68, 82 58 C83 50, 75 45, 70 50" stroke="#fff6f8" stroke-width="2.5" stroke-linecap="round"></path>
+          <ellipse class="dew-shimmer" cx="53" cy="56" rx="4.2" ry="2.7" transform="rotate(-24 53 56)" fill="#ffffff"></ellipse>
+          <circle cx="51.8" cy="55.1" r="1.1" fill="#fff9fb"></circle>
         </svg>
       </div>
 
@@ -327,28 +434,14 @@
       </p>
 
       <form id="nameForm" class="space-y-3.5 max-w-sm mx-auto" novalidate>
-        <input
-          id="nameInput"
-          type="text"
-          autocomplete="off"
-          placeholder="Enter your name..."
-          class="w-full px-4 py-3.5 rounded-2xl bg-white/90 border border-[#dfa5b4]/60 text-[#3f262e] placeholder:text-[#a88992] text-sm sm:text-base text-center focus:outline-none focus:ring-2 focus:ring-[#d67c93]/50 focus:border-[#c25d77] transition"
-        />
+        <input id="nameInput" type="text" autocomplete="off" placeholder="Enter your name..." class="w-full px-4 py-3.5 rounded-2xl bg-white/90 border border-[#dfa5b4]/60 text-[#3f262e] placeholder:text-[#a88992] text-sm sm:text-base text-center focus:outline-none focus:ring-2 focus:ring-[#d67c93]/50 focus:border-[#c25d77] transition">
 
-        <button
-          type="submit"
-          class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#d8758e] to-[#be5672] text-white font-medium text-sm sm:text-base shadow-lg shadow-[#c45b77]/25 hover:brightness-105 active:scale-[0.98] transition"
-        >
+        <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#d8758e] to-[#be5672] text-white font-medium text-sm sm:text-base shadow-lg shadow-[#c45b77]/25 hover:brightness-105 active:scale-[0.98] transition">
           Unlock my surprise ♡
         </button>
       </form>
 
-      <p
-        id="errorMessage"
-        role="status"
-        aria-live="polite"
-        class="mt-3.5 min-h-[1.25rem] text-xs sm:text-sm font-medium text-[#b23d5d] transition-opacity"
-      ></p>
+      <p id="errorMessage" role="status" aria-live="polite" class="mt-3.5 min-h-[1.25rem] text-xs sm:text-sm font-medium text-[#b23d5d] transition-opacity"></p>
 
       <p class="mt-2 text-xs text-[#8f6f79] italic">
         Hint: It's your own name, silly.
@@ -356,20 +449,18 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SCREEN 2: THE WELCOME SURPRISE                                      -->
+    <!-- SCREEN 2: WELCOME SURPRISE                                          -->
     <!-- =================================================================== -->
     <section id="screen2" class="screen hidden gift-card rounded-[2rem] px-6 py-10 sm:px-10 sm:py-12 text-center">
       <p class="text-[11px] uppercase tracking-[0.26em] text-[#a94a64] font-medium mb-2">
         Verified
       </p>
-      <h2 id="welcomeHeading" class="font-serif text-4xl sm:text-5xl font-semibold text-[#3f262e]">
-        Well, hello, Maya ♡
-      </h2>
+      <h2 id="welcomeHeading" class="font-serif text-4xl sm:text-5xl font-semibold text-[#3f262e]">Well, hello, Maya ♡</h2>
       <p class="mt-2.5 text-sm sm:text-base text-[#74545e]">
         Okay, so I might have a tiny surprise for you...
       </p>
 
-      <!-- Cute animated SVG tulip -->
+      <!-- Fresh animated SVG tulip -->
       <div class="relative mx-auto my-8 w-40 h-40 flex items-center justify-center">
         <div class="glow-breathe absolute inset-2 rounded-full bg-gradient-to-tr from-[#ffd6e0]/85 via-[#fff4f6]/90 to-[#fde3c8]/60 blur-xl"></div>
         <span class="sparkle-dot rounded-full bg-white w-2 h-2 top-4 left-7" style="--twinkle:2.8s;--delay:0.2s;"></span>
@@ -377,32 +468,28 @@
         <svg class="tulip-unfurl soft-float relative z-10 w-32 h-32 drop-shadow-md" viewBox="0 0 140 140" fill="none" aria-hidden="true">
           <defs>
             <linearGradient id="s2TulipBody" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffd5df" />
-              <stop offset="55%" stop-color="#ed8fa8" />
-              <stop offset="100%" stop-color="#c25673" />
+              <stop offset="0%" stop-color="#ffd5df"></stop>
+              <stop offset="55%" stop-color="#ed8fa8"></stop>
+              <stop offset="100%" stop-color="#c25673"></stop>
             </linearGradient>
             <linearGradient id="s2TulipCenter" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fff8fa" />
-              <stop offset="100%" stop-color="#f7b9c9" />
+              <stop offset="0%" stop-color="#fff8fa"></stop>
+              <stop offset="100%" stop-color="#f7b9c9"></stop>
             </linearGradient>
           </defs>
-          <path d="M70 128 C70 98, 70 76, 70 57" stroke="#699174" stroke-width="5" stroke-linecap="round" />
-          <path d="M70 105 C42 100, 32 79, 43 66 C58 73, 67 88, 70 105 Z" fill="#8bb496" />
-          <path d="M70 101 C98 96, 108 75, 97 62 C82 69, 73 84, 70 101 Z" fill="#779f82" />
-          <path d="M70 20 C52 33, 42 50, 45 69 C53 80, 87 80, 95 69 C98 50, 88 33, 70 20 Z" fill="url(#s2TulipBody)" />
-          <path d="M70 23 C59 41, 59 59, 70 76 C81 59, 81 41, 70 23 Z" fill="url(#s2TulipCenter)" opacity="0.88" />
-          <path d="M45 39 C37 54, 44 70, 61 76 C54 62, 53 49, 45 39 Z" fill="#e27c98" />
-          <path d="M95 39 C103 54, 96 70, 79 76 C86 62, 87 49, 95 39 Z" fill="#e27c98" />
-          <path d="M70 34 C67 48, 67 60, 70 72" stroke="#fff5f8" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
-          <ellipse class="dew-shimmer" cx="83" cy="54" rx="3.5" ry="2.2" transform="rotate(22 83 54)" fill="#ffffff" />
+          <path d="M70 128 C70 98, 70 76, 70 57" stroke="#699174" stroke-width="5" stroke-linecap="round"></path>
+          <path d="M70 105 C42 100, 32 79, 43 66 C58 73, 67 88, 70 105 Z" fill="#8bb496"></path>
+          <path d="M70 101 C98 96, 108 75, 97 62 C82 69, 73 84, 70 101 Z" fill="#779f82"></path>
+          <path d="M70 20 C52 33, 42 50, 45 69 C53 80, 87 80, 95 69 C98 50, 88 33, 70 20 Z" fill="url(#s2TulipBody)"></path>
+          <path d="M70 23 C59 41, 59 59, 70 76 C81 59, 81 41, 70 23 Z" fill="url(#s2TulipCenter)" opacity="0.88"></path>
+          <path d="M45 39 C37 54, 44 70, 61 76 C54 62, 53 49, 45 39 Z" fill="#e27c98"></path>
+          <path d="M95 39 C103 54, 96 70, 79 76 C86 62, 87 49, 95 39 Z" fill="#e27c98"></path>
+          <path d="M70 34 C67 48, 67 60, 70 72" stroke="#fff5f8" stroke-width="1.2" stroke-linecap="round" opacity="0.65"></path>
+          <ellipse class="dew-shimmer" cx="83" cy="54" rx="3.5" ry="2.2" transform="rotate(22 83 54)" fill="#ffffff"></ellipse>
         </svg>
       </div>
 
-      <button
-        id="openGiftBtn"
-        type="button"
-        class="inline-flex items-center justify-center gap-2 py-3.5 px-8 rounded-2xl bg-gradient-to-r from-[#d8758e] to-[#be5672] text-white font-medium text-sm sm:text-base shadow-lg shadow-[#c45b77]/25 hover:brightness-105 active:scale-[0.98] transition"
-      >
+      <button id="openGiftBtn" type="button" class="inline-flex items-center justify-center gap-2 py-3.5 px-8 rounded-2xl bg-gradient-to-r from-[#d8758e] to-[#be5672] text-white font-medium text-sm sm:text-base shadow-lg shadow-[#c45b77]/25 hover:brightness-105 active:scale-[0.98] transition">
         Open your gift 🌷
       </button>
     </section>
@@ -419,121 +506,121 @@
           These are for you.
         </h2>
 
-        <!-- Layered SVG Botanical Bouquet -->
+        <!-- Layered Botanical SVG Bouquet -->
         <div id="bouquetWrapper" class="relative mx-auto mt-4 mb-3 max-w-[340px] sm:max-w-[430px]">
           <div class="glow-breathe absolute inset-x-8 top-4 bottom-14 rounded-full bg-gradient-to-b from-[#ffe2e9]/95 via-[#fff4f6]/75 to-transparent blur-2xl pointer-events-none"></div>
 
-          <svg id="bouquetSvg" viewBox="0 0 420 460" class="breeze-sway relative z-10 w-full h-auto drop-shadow-lg" fill="none" role="img" aria-label="Virtual bouquet of pink tulips, red and blush roses, white filler flowers, and eucalyptus leaves wrapped in pastel paper with a ribbon">
+          <svg id="bouquetSvg" viewBox="0 0 420 460" class="breeze-sway relative z-10 w-full h-auto drop-shadow-lg" fill="none" role="img" aria-label="Virtual bouquet of pink tulips, red and blush roses, white filler flowers, and eucalyptus leaves wrapped in kraft and blush paper with a ribbon">
             <defs>
               <linearGradient id="kraftWrap" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fbf0ec" />
-                <stop offset="52%" stop-color="#eed3ca" />
-                <stop offset="100%" stop-color="#dcbab0" />
+                <stop offset="0%" stop-color="#fbf0ec"></stop>
+                <stop offset="52%" stop-color="#eed3ca"></stop>
+                <stop offset="100%" stop-color="#dcbab0"></stop>
               </linearGradient>
               <linearGradient id="blushTissue" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="100%" stop-color="#f7ceda" />
+                <stop offset="0%" stop-color="#ffffff"></stop>
+                <stop offset="100%" stop-color="#f7ceda"></stop>
               </linearGradient>
               <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#cf6581" />
-                <stop offset="50%" stop-color="#f6c4d1" />
-                <stop offset="100%" stop-color="#b54d69" />
+                <stop offset="0%" stop-color="#cf6581"></stop>
+                <stop offset="50%" stop-color="#f6c4d1"></stop>
+                <stop offset="100%" stop-color="#b54d69"></stop>
               </linearGradient>
               <radialGradient id="redRoseGrad" cx="38%" cy="30%" r="68%">
-                <stop offset="0%" stop-color="#f0879e" />
-                <stop offset="58%" stop-color="#c34561" />
-                <stop offset="100%" stop-color="#852239" />
+                <stop offset="0%" stop-color="#f0879e"></stop>
+                <stop offset="58%" stop-color="#c34561"></stop>
+                <stop offset="100%" stop-color="#852239"></stop>
               </radialGradient>
               <radialGradient id="blushRoseGrad" cx="38%" cy="28%" r="68%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="55%" stop-color="#f6bccb" />
-                <stop offset="100%" stop-color="#d57b94" />
+                <stop offset="0%" stop-color="#ffffff"></stop>
+                <stop offset="55%" stop-color="#f6bccb"></stop>
+                <stop offset="100%" stop-color="#d57b94"></stop>
               </radialGradient>
               <linearGradient id="tulipPinkGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffd2de" />
-                <stop offset="55%" stop-color="#eb8fa8" />
-                <stop offset="100%" stop-color="#c95c79" />
+                <stop offset="0%" stop-color="#ffd2de"></stop>
+                <stop offset="55%" stop-color="#eb8fa8"></stop>
+                <stop offset="100%" stop-color="#c95c79"></stop>
               </linearGradient>
               <filter id="bloomShadow" x="-15%" y="-15%" width="130%" height="130%">
-                <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#6b2b3c" flood-opacity="0.16" />
+                <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#6b2b3c" flood-opacity="0.16"></feDropShadow>
               </filter>
             </defs>
 
-            <path d="M90 226 L210 148 L330 226 L258 405 L162 405 Z" fill="url(#blushTissue)" opacity="0.94" />
+            <path d="M90 226 L210 148 L330 226 L258 405 L162 405 Z" fill="url(#blushTissue)" opacity="0.94"></path>
 
             <g class="bloom-stem stem-1">
-              <path d="M204 316 C154 242, 112 186, 86 136" stroke="#6c9276" stroke-width="4.2" stroke-linecap="round" />
-              <ellipse cx="128" cy="212" rx="20" ry="9.5" transform="rotate(-36 128 212)" fill="#92b89b" />
-              <ellipse cx="152" cy="240" rx="18" ry="8.5" transform="rotate(14 152 240)" fill="#7ca387" />
-              <ellipse cx="105" cy="172" rx="17" ry="8" transform="rotate(-48 105 172)" fill="#a2c6aa" />
-              <ellipse cx="124" cy="190" rx="16" ry="7.5" transform="rotate(6 124 190)" fill="#85ab8f" />
+              <path d="M204 316 C154 242, 112 186, 86 136" stroke="#6c9276" stroke-width="4.2" stroke-linecap="round"></path>
+              <ellipse cx="128" cy="212" rx="20" ry="9.5" transform="rotate(-36 128 212)" fill="#92b89b"></ellipse>
+              <ellipse cx="152" cy="240" rx="18" ry="8.5" transform="rotate(14 152 240)" fill="#7ca387"></ellipse>
+              <ellipse cx="105" cy="172" rx="17" ry="8" transform="rotate(-48 105 172)" fill="#a2c6aa"></ellipse>
+              <ellipse cx="124" cy="190" rx="16" ry="7.5" transform="rotate(6 124 190)" fill="#85ab8f"></ellipse>
             </g>
 
             <g class="bloom-stem stem-2">
-              <path d="M216 316 C266 242, 308 186, 334 136" stroke="#6c9276" stroke-width="4.2" stroke-linecap="round" />
-              <ellipse cx="292" cy="212" rx="20" ry="9.5" transform="rotate(36 292 212)" fill="#92b89b" />
-              <ellipse cx="268" cy="240" rx="18" ry="8.5" transform="rotate(-14 268 240)" fill="#7ca387" />
-              <ellipse cx="315" cy="172" rx="17" ry="8" transform="rotate(48 315 172)" fill="#a2c6aa" />
-              <ellipse cx="296" cy="190" rx="16" ry="7.5" transform="rotate(-6 296 190)" fill="#85ab8f" />
+              <path d="M216 316 C266 242, 308 186, 334 136" stroke="#6c9276" stroke-width="4.2" stroke-linecap="round"></path>
+              <ellipse cx="292" cy="212" rx="20" ry="9.5" transform="rotate(36 292 212)" fill="#92b89b"></ellipse>
+              <ellipse cx="268" cy="240" rx="18" ry="8.5" transform="rotate(-14 268 240)" fill="#7ca387"></ellipse>
+              <ellipse cx="315" cy="172" rx="17" ry="8" transform="rotate(48 315 172)" fill="#a2c6aa"></ellipse>
+              <ellipse cx="296" cy="190" rx="16" ry="7.5" transform="rotate(-6 296 190)" fill="#85ab8f"></ellipse>
             </g>
 
             <g class="bloom-stem stem-3" filter="url(#bloomShadow)">
-              <path d="M198 316 C170 238, 150 176, 140 124" stroke="#678e72" stroke-width="4.6" stroke-linecap="round" />
-              <path d="M140 76 C118 93, 111 118, 120 139 C134 149, 157 149, 166 138 C172 117, 160 92, 140 76 Z" fill="url(#tulipPinkGrad)" />
-              <path d="M140 79 C129 100, 130 124, 142 144 C153 124, 153 100, 140 79 Z" fill="#fff3f6" opacity="0.72" />
+              <path d="M198 316 C170 238, 150 176, 140 124" stroke="#678e72" stroke-width="4.6" stroke-linecap="round"></path>
+              <path d="M140 76 C118 93, 111 118, 120 139 C134 149, 157 149, 166 138 C172 117, 160 92, 140 76 Z" fill="url(#tulipPinkGrad)"></path>
+              <path d="M140 79 C129 100, 130 124, 142 144 C153 124, 153 100, 140 79 Z" fill="#fff3f6" opacity="0.72"></path>
             </g>
 
             <g class="bloom-stem stem-4" filter="url(#bloomShadow)">
-              <path d="M222 316 C250 238, 270 176, 280 124" stroke="#678e72" stroke-width="4.6" stroke-linecap="round" />
-              <path d="M280 76 C260 92, 248 117, 254 138 C263 149, 286 149, 300 139 C309 118, 302 93, 280 76 Z" fill="url(#tulipPinkGrad)" />
-              <path d="M280 79 C267 100, 267 124, 278 144 C290 124, 291 100, 280 79 Z" fill="#fff3f6" opacity="0.72" />
+              <path d="M222 316 C250 238, 270 176, 280 124" stroke="#678e72" stroke-width="4.6" stroke-linecap="round"></path>
+              <path d="M280 76 C260 92, 248 117, 254 138 C263 149, 286 149, 300 139 C309 118, 302 93, 280 76 Z" fill="url(#tulipPinkGrad)"></path>
+              <path d="M280 79 C267 100, 267 124, 278 144 C290 124, 291 100, 280 79 Z" fill="#fff3f6" opacity="0.72"></path>
             </g>
 
             <g class="bloom-stem stem-5" filter="url(#bloomShadow)">
-              <path d="M210 316 L210 116" stroke="#678e72" stroke-width="5.2" stroke-linecap="round" />
-              <circle cx="210" cy="102" r="44" fill="url(#blushRoseGrad)" />
-              <path d="M174 96 C174 75, 198 64, 218 72 C236 79, 245 98, 236 119 C226 137, 196 140, 182 124" stroke="#d98199" stroke-width="2.6" fill="none" />
-              <path d="M188 102 C190 86, 208 80, 222 88 C231 94, 229 110, 218 118" stroke="#fff9fb" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <path d="M210 316 L210 116" stroke="#678e72" stroke-width="5.2" stroke-linecap="round"></path>
+              <circle cx="210" cy="102" r="44" fill="url(#blushRoseGrad)"></circle>
+              <path d="M174 96 C174 75, 198 64, 218 72 C236 79, 245 98, 236 119 C226 137, 196 140, 182 124" stroke="#d98199" stroke-width="2.6" fill="none"></path>
+              <path d="M188 102 C190 86, 208 80, 222 88 C231 94, 229 110, 218 118" stroke="#fff9fb" stroke-width="2.6" stroke-linecap="round" fill="none"></path>
             </g>
 
             <g class="bloom-stem stem-6" filter="url(#bloomShadow)">
-              <path d="M202 316 C174 270, 148 238, 128 212" stroke="#608469" stroke-width="4.6" stroke-linecap="round" />
-              <circle cx="126" cy="196" r="37" fill="url(#redRoseGrad)" />
-              <path d="M101 193 C104 176, 124 168, 140 177 C153 185, 156 203, 144 216" stroke="#ffd6e0" stroke-width="2.4" stroke-linecap="round" opacity="0.78" />
+              <path d="M202 316 C174 270, 148 238, 128 212" stroke="#608469" stroke-width="4.6" stroke-linecap="round"></path>
+              <circle cx="126" cy="196" r="37" fill="url(#redRoseGrad)"></circle>
+              <path d="M101 193 C104 176, 124 168, 140 177 C153 185, 156 203, 144 216" stroke="#ffd6e0" stroke-width="2.4" stroke-linecap="round" opacity="0.78"></path>
             </g>
 
             <g class="bloom-stem stem-7" filter="url(#bloomShadow)">
-              <path d="M218 316 C246 270, 272 238, 292 212" stroke="#608469" stroke-width="4.6" stroke-linecap="round" />
-              <circle cx="294" cy="196" r="37" fill="url(#redRoseGrad)" />
-              <path d="M269 193 C272 176, 292 168, 308 177 C321 185, 324 203, 312 216" stroke="#ffd6e0" stroke-width="2.4" stroke-linecap="round" opacity="0.78" />
+              <path d="M218 316 C246 270, 272 238, 292 212" stroke="#608469" stroke-width="4.6" stroke-linecap="round"></path>
+              <circle cx="294" cy="196" r="37" fill="url(#redRoseGrad)"></circle>
+              <path d="M269 193 C272 176, 292 168, 308 177 C321 185, 324 203, 312 216" stroke="#ffd6e0" stroke-width="2.4" stroke-linecap="round" opacity="0.78"></path>
             </g>
 
             <g class="bloom-stem stem-8" filter="url(#bloomShadow)">
-              <path d="M210 316 L210 242" stroke="#6c9276" stroke-width="4" stroke-linecap="round" />
-              <circle cx="210" cy="226" r="26" fill="url(#blushRoseGrad)" />
-              <path d="M196 224 C198 214, 210 211, 219 217 C225 222, 223 232, 215 236" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M210 316 L210 242" stroke="#6c9276" stroke-width="4" stroke-linecap="round"></path>
+              <circle cx="210" cy="226" r="26" fill="url(#blushRoseGrad)"></circle>
+              <path d="M196 224 C198 214, 210 211, 219 217 C225 222, 223 232, 215 236" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"></path>
             </g>
 
             <g class="bloom-stem stem-9">
-              <circle cx="172" cy="162" r="5.5" fill="#ffffff" />
-              <circle cx="172" cy="162" r="1.8" fill="#f3c669" />
-              <circle cx="248" cy="162" r="5.5" fill="#ffffff" />
-              <circle cx="248" cy="162" r="1.8" fill="#f3c669" />
-              <circle cx="210" cy="168" r="4.8" fill="#ffffff" />
-              <circle cx="210" cy="168" r="1.5" fill="#f3c669" />
-              <circle cx="108" cy="252" r="4.8" fill="#ffffff" />
-              <circle cx="312" cy="252" r="4.8" fill="#ffffff" />
+              <circle cx="172" cy="162" r="5.5" fill="#ffffff"></circle>
+              <circle cx="172" cy="162" r="1.8" fill="#f3c669"></circle>
+              <circle cx="248" cy="162" r="5.5" fill="#ffffff"></circle>
+              <circle cx="248" cy="162" r="1.8" fill="#f3c669"></circle>
+              <circle cx="210" cy="168" r="4.8" fill="#ffffff"></circle>
+              <circle cx="210" cy="168" r="1.5" fill="#f3c669"></circle>
+              <circle cx="108" cy="252" r="4.8" fill="#ffffff"></circle>
+              <circle cx="312" cy="252" r="4.8" fill="#ffffff"></circle>
             </g>
 
-            <path d="M84 246 L210 304 L336 246 L258 434 L162 434 Z" fill="url(#kraftWrap)" stroke="#e4c2b8" stroke-width="1.5" />
-            <path d="M126 266 L210 434 L162 434 Z" fill="#fffaf8" opacity="0.45" />
-            <path d="M210 304 L210 434" stroke="#d8b4aa" stroke-width="1.1" opacity="0.55" />
+            <path d="M84 246 L210 304 L336 246 L258 434 L162 434 Z" fill="url(#kraftWrap)" stroke="#e4c2b8" stroke-width="1.5"></path>
+            <path d="M126 266 L210 434 L162 434 Z" fill="#fffaf8" opacity="0.45"></path>
+            <path d="M210 304 L210 434" stroke="#d8b4aa" stroke-width="1.1" opacity="0.55"></path>
 
-            <path d="M164 316 Q210 340 256 316 L260 338 Q210 362 160 338 Z" fill="url(#ribbonGrad)" />
-            <path d="M210 333 C190 314, 170 321, 179 339 C188 352, 203 341, 210 333 Z" fill="#e889a2" />
-            <path d="M210 333 C230 314, 250 321, 241 339 C232 352, 217 341, 210 333 Z" fill="#e889a2" />
-            <circle cx="210" cy="334" r="8.5" fill="#b84f6b" />
-            <path d="M203 340 L186 386 L203 374 L213 392 L215 341" fill="#cf6581" />
+            <path d="M164 316 Q210 340 256 316 L260 338 Q210 362 160 338 Z" fill="url(#ribbonGrad)"></path>
+            <path d="M210 333 C190 314, 170 321, 179 339 C188 352, 203 341, 210 333 Z" fill="#e889a2"></path>
+            <path d="M210 333 C230 314, 250 321, 241 339 C232 352, 217 341, 210 333 Z" fill="#e889a2"></path>
+            <circle cx="210" cy="334" r="8.5" fill="#b84f6b"></circle>
+            <path d="M203 340 L186 386 L203 374 L213 392 L215 341" fill="#cf6581"></path>
           </svg>
         </div>
 
@@ -542,33 +629,17 @@
         </p>
 
         <div class="mt-6 flex flex-col gap-2.5 max-w-sm mx-auto">
-          <button
-            id="nextToPhotoBtn"
-            type="button"
-            class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#d8758e] to-[#be5672] text-white font-medium text-sm sm:text-base shadow-lg shadow-[#c45b77]/25 hover:brightness-105 active:scale-[0.98] transition"
-          >
+          <button id="nextToNoteBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#d8758e] to-[#be5672] text-white font-medium text-sm sm:text-base shadow-lg shadow-[#c45b77]/25 hover:brightness-105 active:scale-[0.98] transition">
             One last thing ♡
           </button>
-          <button
-            id="shareGiftBtn"
-            type="button"
-            class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-white/90 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] font-medium text-xs sm:text-sm transition active:scale-[0.98]"
-          >
+          <button id="shareGiftBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-white/90 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] font-medium text-xs sm:text-sm transition active:scale-[0.98]">
             Send on WhatsApp / Share ♡
           </button>
           <div class="grid grid-cols-2 gap-2.5">
-            <button
-              id="replayBouquetBtn"
-              type="button"
-              class="px-4 py-3 rounded-2xl bg-white/85 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] text-xs sm:text-sm font-medium transition active:scale-95"
-            >
+            <button id="replayBouquetBtn" type="button" class="px-4 py-3 rounded-2xl bg-white/85 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] text-xs sm:text-sm font-medium transition active:scale-95">
               Replay Bouquet
             </button>
-            <button
-              id="copyLinkBtn"
-              type="button"
-              class="inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-2xl bg-white/90 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] font-medium text-xs sm:text-sm transition active:scale-95"
-            >
+            <button id="copyLinkBtn" type="button" class="inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-2xl bg-white/90 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] font-medium text-xs sm:text-sm transition active:scale-95">
               Copy Link
             </button>
           </div>
@@ -580,77 +651,195 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- SCREEN 4: PHOTO POP-UP & HANDWRITTEN NOTE                           -->
+    <!-- SCREEN 4: HANDWRITTEN NOTE ONLY (NO PHOTO / NO POLAROID)            -->
     <!-- =================================================================== -->
     <section id="screen4" class="screen hidden gift-card rounded-[2rem] px-5 py-8 sm:px-9 sm:py-11 text-center">
       <p class="text-[11px] uppercase tracking-[0.26em] text-[#a94a64] font-medium mb-2">
         Kept In Mind
       </p>
-      <h2 id="photoHeading" class="font-serif text-3xl sm:text-5xl font-semibold text-[#3f262e]">
+      <h2 id="noteHeading" class="font-serif text-3xl sm:text-5xl font-semibold text-[#3f262e]">
         Still thinking of you ♡
       </h2>
 
-      <div id="photoStage" class="mt-6 space-y-6 max-w-md mx-auto">
-        <!-- Pop-up Polaroid frame -->
-        <figure class="polaroid-pop mx-auto w-64 sm:w-72 bg-white p-3.5 pb-6 rounded-2xl shadow-[0_20px_45px_-16px_rgba(120,52,72,0.32)] border border-[#ebd2d9]">
-          <div class="aspect-[4/5] w-full rounded-xl overflow-hidden bg-gradient-to-br from-[#fde4ea] via-[#fff5f7] to-[#f6c5d2] flex items-center justify-center relative">
-            <img
-              id="crushPhotoImg"
-              alt="Her photo"
-              referrerpolicy="no-referrer"
-              class="w-full h-full object-cover hidden"
-            />
-            <div id="crushPhotoFallback" class="flex flex-col items-center justify-center px-4 text-center">
-              <span class="text-5xl mb-2" aria-hidden="true">🌸</span>
-              <p class="font-script text-2xl text-[#a94a64]">Add her photo in Edit Gift</p>
-              <p class="text-[11px] text-[#8c6a74] mt-1">Paste an image link or upload from your phone</p>
-            </div>
+      <div id="noteStage" class="mt-7 max-w-md mx-auto">
+        <div class="handwritten-note stationery-paper rounded-2xl px-6 py-7 border border-[#e3bcc7] shadow-inner text-left">
+          <p id="handwrittenGreeting" class="font-script text-2xl sm:text-3xl text-[#a94a64] mb-3">Dear Maya,</p>
+          <div id="handwrittenBody" class="font-script text-xl sm:text-2xl text-[#472d35] leading-[2rem] space-y-3">
+            <p>You bring a quiet warmth into every room you walk into.</p>
+            <p>No pressure at all—I just wanted to remind you how genuinely special you are and hope your days stay kind to you.</p>
           </div>
-          <figcaption id="photoCaption" class="mt-3.5 font-script text-2xl text-[#53353e]">
-            My favorite view ♡
-          </figcaption>
-        </figure>
-
-        <!-- Handwritten-style note -->
-        <div class="handwritten-note stationery-paper rounded-2xl px-6 py-6 border border-[#e3bcc7] shadow-inner text-left">
-          <p id="handwrittenGreeting" class="font-script text-2xl sm:text-3xl text-[#a94a64] mb-2">
-            Dear Maya,
-          </p>
-          <div id="handwrittenBody" class="font-script text-xl sm:text-2xl text-[#472d35] leading-[2rem] space-y-3"></div>
-          <p id="handwrittenSignature" class="mt-4 text-right font-script text-2xl text-[#7c5360]">
-            — Someone who genuinely appreciates you
-          </p>
+          <p id="handwrittenSignature" class="mt-5 text-right font-script text-2xl text-[#7c5360]">— Someone who genuinely appreciates you</p>
         </div>
       </div>
 
       <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-sm mx-auto">
-        <button
-          id="backToBouquetBtn"
-          type="button"
-          class="w-full sm:w-auto flex-1 px-4 py-3 rounded-2xl bg-white/85 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] text-xs sm:text-sm font-medium transition active:scale-95"
-        >
+        <button id="backToBouquetBtn" type="button" class="w-full sm:w-auto flex-1 px-4 py-3 rounded-2xl bg-white/85 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] text-xs sm:text-sm font-medium transition active:scale-95">
           ← Back to Bouquet
         </button>
-        <button
-          id="replayPhotoBtn"
-          type="button"
-          class="w-full sm:w-auto flex-1 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#d8758e] to-[#be5672] text-white text-xs sm:text-sm font-medium shadow-md shadow-[#c45b77]/20 hover:brightness-105 transition active:scale-95"
-        >
-          Replay Pop-Up ♡
+        <button id="replayNoteBtn" type="button" class="w-full sm:w-auto flex-1 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#d8758e] to-[#be5672] text-white text-xs sm:text-sm font-medium shadow-md shadow-[#c45b77]/20 hover:brightness-105 transition active:scale-95">
+          Replay Note ♡
         </button>
+      </div>
+
+      <div class="mt-3 max-w-sm mx-auto">
+        <button id="nextToSenderAuthBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl bg-white/95 hover:bg-white text-[#a94a64] border border-[#dfa5b4]/75 font-medium text-xs sm:text-sm shadow-sm transition active:scale-[0.98]">
+          Verify Sender &amp; Reveal ♡
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 5: SENDER AUTHENTICATION & ANIMATED NAME LOCKUP KEEPSAKE     -->
+    <!-- =================================================================== -->
+    <section id="screen5" class="screen hidden gift-card rounded-[2rem] px-5 py-8 sm:px-9 sm:py-11 text-center">
+      <!-- Auth Gate -->
+      <div id="senderAuthView" class="space-y-5 max-w-sm mx-auto">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#a94a64] font-medium mb-2">
+            Sender Verification
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-[#3f262e]">
+            Who sent this bouquet? ♡
+          </h2>
+          <p class="mt-2 text-sm text-[#74545e]">
+            Enter the sender's name to unlock the keepsake lockup.
+          </p>
+        </div>
+
+        <form id="senderAuthForm" class="space-y-3.5" novalidate>
+          <input id="senderNameInput" type="text" autocomplete="off" placeholder="Enter sender's name..." class="w-full px-4 py-3.5 rounded-2xl bg-white/90 border border-[#dfa5b4]/60 text-[#3f262e] placeholder:text-[#a88992] text-sm sm:text-base text-center focus:outline-none focus:ring-2 focus:ring-[#d67c93]/50 focus:border-[#c25d77] transition">
+          <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#d8758e] to-[#be5672] text-white font-medium text-sm sm:text-base shadow-lg shadow-[#c45b77]/25 hover:brightness-105 active:scale-[0.98] transition">
+            Verify &amp; Reveal ♡
+          </button>
+        </form>
+
+        <p id="senderErrorMessage" role="status" aria-live="polite" class="min-h-[1.25rem] text-xs sm:text-sm font-medium text-[#b23d5d] transition-opacity"></p>
+
+        <div class="space-y-2 pt-1">
+          <button id="toggleSenderHintBtn" type="button" class="text-xs font-medium text-[#a94a64] hover:underline">
+            Need a hint?
+          </button>
+          <p id="senderHintText" class="hidden text-xs text-[#7c5c66] italic"></p>
+        </div>
+
+        <div class="pt-1">
+          <button id="backToNoteFromAuthBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-white/85 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] text-xs sm:text-sm font-medium transition active:scale-95">
+            ← Back to Note
+          </button>
+        </div>
+      </div>
+
+      <!-- Unlocked Keepsake with Animated Sender & Receiver Name Lockup -->
+      <div id="senderVaultView" class="hidden space-y-6 max-w-md mx-auto">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#a94a64] font-medium mb-2">
+            Authenticated Keepsake
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-[#3f262e]">
+            Written in bloom ♡
+          </h2>
+        </div>
+
+        <div class="handwritten-note stationery-paper rounded-2xl px-5 py-7 border border-[#e3bcc7] shadow-inner text-center space-y-4">
+          <!-- Dedicated Animated Sender & Receiver Name Lockup Centerpiece -->
+          <div id="nameLockup" class="name-lockup relative mx-auto py-3 px-2 rounded-2xl overflow-hidden">
+            <div class="glow-breathe absolute inset-x-6 inset-y-1 rounded-full bg-gradient-to-r from-[#ffd6e0]/70 via-[#fff7f9]/95 to-[#f7c4d1]/75 blur-xl pointer-events-none"></div>
+
+            <!-- SVG calligraphic connector curve -->
+            <svg viewBox="0 0 360 120" class="relative z-10 w-full h-auto overflow-visible" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="flourishGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#e59db0"></stop>
+                  <stop offset="50%" stop-color="#b94865"></stop>
+                  <stop offset="100%" stop-color="#e59db0"></stop>
+                </linearGradient>
+                <radialGradient id="motifHeartGrad" cx="40%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#ffdce5"></stop>
+                  <stop offset="55%" stop-color="#d86885"></stop>
+                  <stop offset="100%" stop-color="#9e3652"></stop>
+                </radialGradient>
+              </defs>
+
+              <!-- Primary calligraphic flourish sweeping between names -->
+              <path
+                class="calligraphy-path"
+                style="--dash-len: 420; --path-delay: 0.12s;"
+                d="M28 84 C74 108, 126 30, 180 62 C234 94, 286 18, 332 42"
+                stroke="url(#flourishGrad)"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              ></path>
+
+              <!-- Secondary delicate underline arc -->
+              <path
+                class="calligraphy-path"
+                style="--dash-len: 300; --path-delay: 0.34s;"
+                d="M68 98 C122 114, 238 114, 292 98"
+                stroke="#dfb0bd"
+                stroke-width="1.35"
+                stroke-linecap="round"
+                stroke-dasharray="5 6"
+              ></path>
+
+              <!-- Twinkling botanical/heart motif between the names -->
+              <g class="motif-anim" style="transform-origin: 180px 60px;">
+                <path d="M180 76 C164 64, 158 53, 164 46 C169 41, 177 44, 180 50 C183 44, 191 41, 196 46 C202 53, 196 64, 180 76 Z" fill="url(#motifHeartGrad)"></path>
+                <path d="M161 58 C153 53, 150 47, 154 44 C158 46, 161 51, 161 58 Z" fill="#89b093"></path>
+                <path d="M199 58 C207 53, 210 47, 206 44 C202 46, 199 51, 199 58 Z" fill="#89b093"></path>
+                <circle cx="152" cy="34" r="2.2" fill="#ffffff"></circle>
+                <circle cx="208" cy="32" r="2.4" fill="#ffe6ec"></circle>
+                <circle cx="180" cy="25" r="1.9" fill="#ffffff"></circle>
+              </g>
+            </svg>
+
+            <!-- Staggered sender & receiver names -->
+            <div class="relative z-10 -mt-14 sm:-mt-16 flex items-center justify-center gap-3 sm:gap-5 px-2">
+              <span id="lockupSenderName" class="sender-name-anim font-script text-3xl sm:text-4xl text-[#3f262e] font-semibold">
+                Jattin
+              </span>
+              <span class="motif-anim text-lg sm:text-xl text-[#b94865] select-none" aria-hidden="true">♡</span>
+              <span id="lockupReceiverName" class="receiver-name-anim font-script text-3xl sm:text-4xl text-[#a94a64] font-semibold">
+                Maya
+              </span>
+            </div>
+          </div>
+
+          <p id="keepsakeClosingLine" class="font-script text-xl sm:text-2xl text-[#53353e] leading-relaxed">
+            Every petal in this bouquet was meant to stay gentle.
+          </p>
+          <p id="keepsakeTimestamp" class="text-xs text-[#86656f] pt-1"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 max-w-sm mx-auto">
+          <button id="replayNamesBtn" type="button" class="w-full sm:w-auto flex-1 px-4 py-3 rounded-2xl bg-white/90 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] text-xs sm:text-sm font-medium transition active:scale-95">
+            Replay Names
+          </button>
+          <button id="lockVaultBtn" type="button" class="w-full sm:w-auto flex-1 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#d8758e] to-[#be5672] text-white text-xs sm:text-sm font-medium shadow-md shadow-[#c45b77]/20 hover:brightness-105 transition active:scale-95">
+            Lock Vault
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 max-w-sm mx-auto">
+          <button id="vaultToBouquetBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-white/85 hover:bg-white text-[#5d3d47] border border-[#dfb0bd] text-xs sm:text-sm font-medium transition active:scale-95">
+            ← Bouquet
+          </button>
+          <button id="vaultToScreen1Btn" type="button" class="px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-[#a94a64] border border-[#dfb0bd] text-xs sm:text-sm font-medium transition active:scale-95">
+            Screen 1
+          </button>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- ===================================================================== -->
-  <!-- EDIT GIFT MODAL                                                       -->
+  <!-- EDIT GIFT MODAL (HIDDEN BY DEFAULT, NO PHOTO FIELDS)                  -->
   <!-- ===================================================================== -->
-  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2e1820]/45 backdrop-blur-sm">
+  <div id="editModal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-[#2e1820]/45 backdrop-blur-sm hidden">
     <div class="gift-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-6 sm:p-7 space-y-5">
       <div class="flex items-center justify-between border-b border-[#d68fa0]/25 pb-3">
         <div>
           <h3 class="font-serif text-2xl font-semibold text-[#3f262e]">Edit Gift</h3>
-          <p class="text-xs text-[#7c5c66]">Personalize the secret name, display name, and signature.</p>
+          <p class="text-xs text-[#7c5c66]">Personalize recipient, sender authentication, signature, and notes.</p>
         </div>
         <button id="closeEditBtn" type="button" class="p-2 rounded-xl bg-white/70 hover:bg-white text-[#5d3d47] text-sm">
           ✕
@@ -661,33 +850,23 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-[#5d3d47] mb-1">Secret Name (Unlock)</label>
-            <input id="editSecretName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40" />
+            <input id="editSecretName" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40">
           </div>
           <div>
             <label class="block text-xs font-medium text-[#5d3d47] mb-1">Her Display Name</label>
-            <input id="editDisplayName" type="text" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40" />
+            <input id="editDisplayName" type="text" placeholder="Optional" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40">
           </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-[#5d3d47] mb-1">Sender Signature</label>
-          <input id="editSignature" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-medium text-[#5d3d47] mb-1">Her Photo URL</label>
-            <input id="editPhotoUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40" />
+            <label class="block text-xs font-medium text-[#5d3d47] mb-1">Sender Name (Auth &amp; Lockup)</label>
+            <input id="editSenderName" type="text" placeholder="Jattin" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40">
           </div>
           <div>
-            <label class="block text-xs font-medium text-[#5d3d47] mb-1">Upload Photo (Local)</label>
-            <input id="editPhotoFile" type="file" accept="image/*" class="w-full text-xs text-[#5d3d47] file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-rose-100 file:text-[#a94a64] file:font-medium" />
+            <label class="block text-xs font-medium text-[#5d3d47] mb-1">Signature Line</label>
+            <input id="editSignature" type="text" placeholder="Someone who genuinely appreciates you" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40">
           </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-medium text-[#5d3d47] mb-1">Polaroid Caption</label>
-          <input id="editPhotoCaption" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40" />
         </div>
 
         <div>
@@ -695,19 +874,20 @@
           <textarea id="editHandwrittenNote" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40"></textarea>
         </div>
 
+        <div>
+          <label class="block text-xs font-medium text-[#5d3d47] mb-1">Closing Note</label>
+          <input id="editClosingNote" type="text" placeholder="Every petal in this bouquet was meant to stay gentle." class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#dfa5b4]/60 text-sm text-[#3f262e] focus:outline-none focus:ring-2 focus:ring-[#d67c93]/40">
+        </div>
+
         <label class="flex items-center gap-2.5 text-xs sm:text-sm text-[#5d3d47] cursor-pointer pt-1">
-          <input id="editPersistHash" type="checkbox" class="rounded accent-[#c8627c] w-4 h-4" />
-          <span>Embed personalization in link (recommended for sending)</span>
+          <input id="editPersistHash" type="checkbox" class="rounded accent-[#c8627c] w-4 h-4">
+          <span>Embed personalization in URL hash (#gift=)</span>
         </label>
 
         <div class="rounded-2xl bg-rose-50/90 border border-[#dfb0bd]/70 p-3 text-[11px] sm:text-xs text-[#6e4c56] space-y-1.5">
           <p class="font-semibold text-[#a94a64]">Hosting before sharing:</p>
           <p>Download this HTML file and drop it on Netlify Drop, GitHub Pages, or Vercel so she gets a real public link.</p>
-          <button
-            id="downloadHtmlBtn"
-            type="button"
-            class="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-100 text-[#a94a64] border border-[#dfb0bd] font-medium transition active:scale-95"
-          >
+          <button id="downloadHtmlBtn" type="button" class="mt-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-100 text-[#a94a64] border border-[#dfb0bd] font-medium transition active:scale-95">
             Download virtual-bouquet.html
           </button>
         </div>
@@ -738,9 +918,9 @@
     const DEFAULT_CONFIG = {
       secretName: 'Maya',
       displayName: 'Maya',
+      senderName: 'Jattin',
       signature: 'Someone who genuinely appreciates you',
-      photoUrl: '',
-      photoCaption: 'My favorite view ♡',
+      closingNote: 'Every petal in this bouquet was meant to stay gentle.',
       handwrittenNote:
         'You bring a quiet warmth into every room you walk into.\nNo pressure at all—I just wanted to remind you how genuinely special you are and hope your days stay kind to you.',
       persistHash: false,
@@ -753,8 +933,16 @@
       'Access denied! Only one special person allowed.',
     ];
 
+    const WRONG_SENDER_MESSAGES = [
+      "That doesn't match the sender's name.",
+      'Authentication failed — check who sent this bouquet.',
+      'Not quite! Try "Need a hint?" if you need a nudge.',
+    ];
+
     let config = { ...DEFAULT_CONFIG };
     let lastErrorIndex = -1;
+    let lastSenderErrorIndex = -1;
+    let isSenderAuthenticated = false;
     let toastTimer = null;
 
     function showToast(message) {
@@ -781,6 +969,15 @@
       return String(raw || '').trim().replace(/\s+/g, ' ').toLowerCase();
     }
 
+    function buildNameHint(rawName) {
+      const cleaned = String(rawName || '').trim();
+      if (!cleaned) return 'Starts with J and ends with n.';
+      if (cleaned.length <= 2) return `Starts with "${cleaned[0].toUpperCase()}".`;
+      const first = cleaned[0].toUpperCase();
+      const last = cleaned[cleaned.length - 1].toLowerCase();
+      return `Starts with "${first}" and ends with "${last}" (${cleaned.length} letters).`;
+    }
+
     function loadConfigFromHash() {
       try {
         const hash = window.location.hash || '';
@@ -792,9 +989,9 @@
           config = {
             secretName: typeof parsed.secretName === 'string' && parsed.secretName.trim() ? parsed.secretName.trim() : DEFAULT_CONFIG.secretName,
             displayName: typeof parsed.displayName === 'string' && parsed.displayName.trim() ? parsed.displayName.trim() : DEFAULT_CONFIG.displayName,
+            senderName: typeof parsed.senderName === 'string' && parsed.senderName.trim() ? parsed.senderName.trim() : DEFAULT_CONFIG.senderName,
             signature: typeof parsed.signature === 'string' && parsed.signature.trim() ? parsed.signature.trim() : DEFAULT_CONFIG.signature,
-            photoUrl: typeof parsed.photoUrl === 'string' ? parsed.photoUrl.trim() : DEFAULT_CONFIG.photoUrl,
-            photoCaption: typeof parsed.photoCaption === 'string' && parsed.photoCaption.trim() ? parsed.photoCaption.trim() : DEFAULT_CONFIG.photoCaption,
+            closingNote: typeof parsed.closingNote === 'string' && parsed.closingNote.trim() ? parsed.closingNote.trim() : DEFAULT_CONFIG.closingNote,
             handwrittenNote: typeof parsed.handwrittenNote === 'string' && parsed.handwrittenNote.trim() ? parsed.handwrittenNote : DEFAULT_CONFIG.handwrittenNote,
             persistHash: true,
           };
@@ -804,13 +1001,12 @@
 
     function writeConfigToHash() {
       try {
-        const safePhotoUrl = config.photoUrl && config.photoUrl.startsWith('data:') ? '' : config.photoUrl;
         const json = JSON.stringify({
           secretName: config.secretName,
           displayName: config.displayName,
+          senderName: config.senderName,
           signature: config.signature,
-          photoUrl: safePhotoUrl,
-          photoCaption: config.photoCaption,
+          closingNote: config.closingNote,
           handwrittenNote: config.handwrittenNote,
         });
         const encoded = btoa(unescape(encodeURIComponent(json)));
@@ -825,11 +1021,19 @@
     }
 
     function applyConfigToDOM() {
-      const formatted = formatDisplayName(config.displayName || config.secretName);
-      document.getElementById('welcomeHeading').textContent = `Well, hello, ${formatted} ♡`;
-      document.getElementById('photoCaption').textContent = config.photoCaption || DEFAULT_CONFIG.photoCaption;
-      document.getElementById('handwrittenGreeting').textContent = `Dear ${formatted},`;
-      document.getElementById('handwrittenSignature').textContent = `— ${config.signature || DEFAULT_CONFIG.signature}`;
+      const formattedRecipient = formatDisplayName(config.displayName || config.secretName);
+      const formattedSender = formatDisplayName(config.senderName || DEFAULT_CONFIG.senderName);
+      const sigText = config.signature && config.signature.trim()
+        ? config.signature.trim()
+        : `Someone who genuinely appreciates you · ${formattedSender}`;
+
+      document.getElementById('welcomeHeading').textContent = `Well, hello, ${formattedRecipient} ♡`;
+      document.getElementById('handwrittenGreeting').textContent = `Dear ${formattedRecipient},`;
+      document.getElementById('handwrittenSignature').textContent = `— ${sigText}`;
+      document.getElementById('lockupSenderName').textContent = formattedSender;
+      document.getElementById('lockupReceiverName').textContent = formattedRecipient;
+      document.getElementById('keepsakeClosingLine').textContent = config.closingNote || DEFAULT_CONFIG.closingNote;
+      document.getElementById('senderHintText').textContent = buildNameHint(formattedSender);
 
       const bodyEl = document.getElementById('handwrittenBody');
       const lines = (config.handwrittenNote || DEFAULT_CONFIG.handwrittenNote)
@@ -843,40 +1047,10 @@
           return p.outerHTML;
         })
         .join('');
-
-      const img = document.getElementById('crushPhotoImg');
-      const fallback = document.getElementById('crushPhotoFallback');
-      const rawUrl = String(config.photoUrl || '').trim();
-      const isValidPhotoSrc =
-        rawUrl.startsWith('https://') ||
-        rawUrl.startsWith('http://') ||
-        rawUrl.startsWith('data:image/');
-
-      if (isValidPhotoSrc) {
-        img.onload = () => {
-          img.classList.remove('hidden');
-          fallback.classList.add('hidden');
-        };
-        img.onerror = () => {
-          img.removeAttribute('src');
-          img.classList.add('hidden');
-          fallback.classList.remove('hidden');
-          showToast('Photo link could not load — try uploading it');
-        };
-        img.src = rawUrl;
-        if (img.complete && img.naturalWidth > 0) {
-          img.classList.remove('hidden');
-          fallback.classList.add('hidden');
-        }
-      } else {
-        img.removeAttribute('src');
-        img.classList.add('hidden');
-        fallback.classList.remove('hidden');
-      }
     }
 
     function showScreen(targetId) {
-      ['screen1', 'screen2', 'screen3', 'screen4'].forEach((id) => {
+      ['screen1', 'screen2', 'screen3', 'screen4', 'screen5'].forEach((id) => {
         const el = document.getElementById(id);
         if (id === targetId) {
           el.classList.remove('hidden');
@@ -934,11 +1108,40 @@
       requestAnimationFrame(() => wrapper.classList.add('bouquet-bloomed'));
     }
 
-    function triggerPhotoPop() {
-      const stage = document.getElementById('photoStage');
-      stage.classList.remove('photo-pop-active');
+    function triggerNotePop() {
+      const stage = document.getElementById('noteStage');
+      stage.classList.remove('note-pop-active');
       void stage.offsetWidth;
-      requestAnimationFrame(() => stage.classList.add('photo-pop-active'));
+      requestAnimationFrame(() => stage.classList.add('note-pop-active'));
+    }
+
+    function triggerNameLockupAnimation() {
+      const lockup = document.getElementById('nameLockup');
+      if (!lockup) return;
+      lockup.classList.remove('is-playing');
+      void lockup.offsetWidth;
+      requestAnimationFrame(() => lockup.classList.add('is-playing'));
+    }
+
+    function renderScreen5State() {
+      const authView = document.getElementById('senderAuthView');
+      const vaultView = document.getElementById('senderVaultView');
+      if (isSenderAuthenticated) {
+        authView.classList.add('hidden');
+        vaultView.classList.remove('hidden');
+        const now = new Date();
+        document.getElementById('keepsakeTimestamp').textContent =
+          `Verified ${now.toLocaleDateString(undefined, { dateStyle: 'medium' })} · ${now.toLocaleTimeString(undefined, { timeStyle: 'short' })}`;
+        vaultView.classList.remove('note-pop-active');
+        void vaultView.offsetWidth;
+        requestAnimationFrame(() => {
+          vaultView.classList.add('note-pop-active');
+          triggerNameLockupAnimation();
+        });
+      } else {
+        vaultView.classList.add('hidden');
+        authView.classList.remove('hidden');
+      }
     }
 
     function copyShareLink() {
@@ -992,7 +1195,7 @@
       writeConfigToHash();
       const url = window.location.href;
       const formatted = formatDisplayName(config.displayName || config.secretName);
-      const message = `Hey ${formatted} ♡ someone made a tiny secret flower surprise for you: ${url}`;
+      const message = `Hey ${formatted} ♡ ${formatDisplayName(config.senderName)} made a tiny secret flower surprise for you: ${url}`;
 
       if (navigator.share) {
         try {
@@ -1015,11 +1218,10 @@
     function openEditModal() {
       document.getElementById('editSecretName').value = config.secretName;
       document.getElementById('editDisplayName').value = config.displayName;
+      document.getElementById('editSenderName').value = config.senderName;
       document.getElementById('editSignature').value = config.signature;
-      document.getElementById('editPhotoUrl').value = config.photoUrl.startsWith('data:') ? '' : config.photoUrl;
-      document.getElementById('editPhotoCaption').value = config.photoCaption;
       document.getElementById('editHandwrittenNote').value = config.handwrittenNote;
-      document.getElementById('editPhotoFile').value = '';
+      document.getElementById('editClosingNote').value = config.closingNote;
       document.getElementById('editPersistHash').checked = Boolean(config.persistHash);
       const modal = document.getElementById('editModal');
       modal.classList.remove('hidden');
@@ -1056,9 +1258,14 @@
       setTimeout(triggerBouquetBloom, 180);
     });
 
-    document.getElementById('nextToPhotoBtn').addEventListener('click', () => {
+    document.getElementById('replayBouquetBtn').addEventListener('click', () => {
+      triggerBouquetBloom();
+      showToast('Replaying bouquet ♡');
+    });
+
+    document.getElementById('nextToNoteBtn').addEventListener('click', () => {
       showScreen('screen4');
-      setTimeout(triggerPhotoPop, 180);
+      setTimeout(triggerNotePop, 180);
     });
 
     document.getElementById('backToBouquetBtn').addEventListener('click', () => {
@@ -1066,29 +1273,77 @@
       setTimeout(triggerBouquetBloom, 180);
     });
 
-    document.getElementById('replayPhotoBtn').addEventListener('click', () => {
-      triggerPhotoPop();
-      showToast('Replaying photo & note ♡');
+    document.getElementById('replayNoteBtn').addEventListener('click', () => {
+      triggerNotePop();
+      showToast('Replaying note ♡');
     });
 
-    document.getElementById('editPhotoFile').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (!file.type || !file.type.startsWith('image/')) {
-        showToast('Please choose an image file');
-        return;
+    document.getElementById('nextToSenderAuthBtn').addEventListener('click', () => {
+      document.getElementById('senderErrorMessage').textContent = '';
+      renderScreen5State();
+      showScreen('screen5');
+    });
+
+    document.getElementById('toggleSenderHintBtn').addEventListener('click', () => {
+      const hintEl = document.getElementById('senderHintText');
+      hintEl.textContent = buildNameHint(config.senderName || DEFAULT_CONFIG.senderName);
+      hintEl.classList.toggle('hidden');
+    });
+
+    document.getElementById('senderAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('senderNameInput');
+      const errEl = document.getElementById('senderErrorMessage');
+      if (normalizeName(input.value) && normalizeName(input.value) === normalizeName(config.senderName)) {
+        errEl.textContent = '';
+        isSenderAuthenticated = true;
+        applyConfigToDOM();
+        renderScreen5State();
+        showToast(`Authenticated as ${formatDisplayName(config.senderName)} ♡`);
+      } else {
+        let idx = Math.floor(Math.random() * WRONG_SENDER_MESSAGES.length);
+        if (idx === lastSenderErrorIndex) idx = (idx + 1) % WRONG_SENDER_MESSAGES.length;
+        lastSenderErrorIndex = idx;
+        errEl.textContent = WRONG_SENDER_MESSAGES[idx];
+        input.classList.remove('shake-input');
+        void input.offsetWidth;
+        input.classList.add('shake-input');
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          config.photoUrl = reader.result;
-          document.getElementById('editPhotoUrl').value = '';
-          applyConfigToDOM();
-          showToast('Photo attached ♡ (save to keep)');
-        }
-      };
-      reader.onerror = () => showToast('Could not read that photo');
-      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('backToNoteFromAuthBtn').addEventListener('click', () => {
+      showScreen('screen4');
+      setTimeout(triggerNotePop, 180);
+    });
+
+    document.getElementById('replayNamesBtn').addEventListener('click', () => {
+      triggerNameLockupAnimation();
+      showToast('Replaying names ♡');
+    });
+
+    document.getElementById('lockVaultBtn').addEventListener('click', () => {
+      isSenderAuthenticated = false;
+      document.getElementById('senderNameInput').value = '';
+      document.getElementById('senderErrorMessage').textContent = '';
+      document.getElementById('senderHintText').classList.add('hidden');
+      renderScreen5State();
+      showToast('Vault locked ♡');
+    });
+
+    document.getElementById('vaultToBouquetBtn').addEventListener('click', () => {
+      showScreen('screen3');
+      setTimeout(triggerBouquetBloom, 180);
+    });
+
+    document.getElementById('vaultToScreen1Btn').addEventListener('click', () => {
+      isSenderAuthenticated = false;
+      document.getElementById('nameInput').value = '';
+      document.getElementById('senderNameInput').value = '';
+      document.getElementById('errorMessage').textContent = '';
+      document.getElementById('senderErrorMessage').textContent = '';
+      document.getElementById('senderHintText').classList.add('hidden');
+      renderScreen5State();
+      showScreen('screen1');
     });
 
     document.getElementById('copyLinkBtn').addEventListener('click', copyShareLink);
@@ -1099,34 +1354,39 @@
     document.getElementById('cancelEditBtn').addEventListener('click', closeEditModal);
     document.getElementById('lockPreviewBtn').addEventListener('click', () => {
       closeEditModal();
+      isSenderAuthenticated = false;
       document.getElementById('nameInput').value = '';
+      document.getElementById('senderNameInput').value = '';
       document.getElementById('errorMessage').textContent = '';
+      document.getElementById('senderErrorMessage').textContent = '';
+      document.getElementById('senderHintText').classList.add('hidden');
+      renderScreen5State();
       showScreen('screen1');
       showToast('Locked to Screen 1 ♡');
     });
 
     document.getElementById('saveEditBtn').addEventListener('click', () => {
-      const nextName = document.getElementById('editSecretName').value.trim();
+      const nextSecret = document.getElementById('editSecretName').value.trim();
       const nextDisplay = document.getElementById('editDisplayName').value.trim();
+      const nextSender = document.getElementById('editSenderName').value.trim();
       const nextSig = document.getElementById('editSignature').value.trim();
-      const nextPhotoUrl = document.getElementById('editPhotoUrl').value.trim();
-      const nextCaption = document.getElementById('editPhotoCaption').value.trim();
       const nextNote = document.getElementById('editHandwrittenNote').value;
+      const nextClosing = document.getElementById('editClosingNote').value.trim();
       const persist = document.getElementById('editPersistHash').checked;
 
-      config.secretName = nextName || DEFAULT_CONFIG.secretName;
+      config.secretName = nextSecret || DEFAULT_CONFIG.secretName;
       config.displayName = nextDisplay || config.secretName;
+      config.senderName = nextSender || DEFAULT_CONFIG.senderName;
       config.signature = nextSig || DEFAULT_CONFIG.signature;
-      if (nextPhotoUrl) config.photoUrl = nextPhotoUrl;
-      else if (!config.photoUrl.startsWith('data:')) config.photoUrl = '';
-      config.photoCaption = nextCaption || DEFAULT_CONFIG.photoCaption;
       config.handwrittenNote = nextNote.trim() ? nextNote : DEFAULT_CONFIG.handwrittenNote;
+      config.closingNote = nextClosing || DEFAULT_CONFIG.closingNote;
       config.persistHash = persist;
 
       if (persist) writeConfigToHash();
       else clearHash();
 
       applyConfigToDOM();
+      renderScreen5State();
       closeEditModal();
       showToast('Gift updated ♡');
     });
@@ -1134,6 +1394,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadConfigFromHash();
       applyConfigToDOM();
+      renderScreen5State();
       seedAmbientDecor();
     });
   </script>
