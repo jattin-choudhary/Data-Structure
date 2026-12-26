@@ -59,10 +59,13 @@
         radial-gradient(circle at 86% 22%, rgba(255, 241, 235, 0.95), transparent 48%),
         radial-gradient(circle at 50% 95%, rgba(246, 196, 207, 0.55), transparent 55%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
-      overflow-x: hidden;
+      overflow-x: clip;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       -webkit-tap-highlight-color: transparent;
-      padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
-      overscroll-behavior-y: contain;
+      padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
+      overscroll-behavior-y: auto;
     }
 
     /* Soft paper grain overlay for Pinterest/editorial warmth */
@@ -88,7 +91,11 @@
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
+    .screen.hidden {
+      display: none;
+    }
     .screen.is-active {
+      display: block;
       opacity: 1;
       transform: translateY(0) scale(1);
       pointer-events: auto;
@@ -244,7 +251,7 @@
     }
   </style>
 </head>
-<body class="paper-grain relative min-h-[100dvh] flex flex-col justify-center items-center px-3.5 sm:px-4 py-8 sm:py-14">
+<body class="paper-grain relative min-h-[100dvh] flex flex-col justify-start sm:justify-center items-center px-3.5 sm:px-4 py-14 sm:py-16">
 
   <!-- Ambient petals & sparkles container -->
   <div id="ambientLayer" class="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
@@ -590,6 +597,7 @@
             <img
               id="crushPhotoImg"
               alt="Her photo"
+              referrerpolicy="no-referrer"
               class="w-full h-full object-cover hidden"
             />
             <div id="crushPhotoFallback" class="flex flex-col items-center justify-center px-4 text-center">
@@ -838,10 +846,28 @@
 
       const img = document.getElementById('crushPhotoImg');
       const fallback = document.getElementById('crushPhotoFallback');
-      if (config.photoUrl) {
-        img.src = config.photoUrl;
-        img.classList.remove('hidden');
-        fallback.classList.add('hidden');
+      const rawUrl = String(config.photoUrl || '').trim();
+      const isValidPhotoSrc =
+        rawUrl.startsWith('https://') ||
+        rawUrl.startsWith('http://') ||
+        rawUrl.startsWith('data:image/');
+
+      if (isValidPhotoSrc) {
+        img.onload = () => {
+          img.classList.remove('hidden');
+          fallback.classList.add('hidden');
+        };
+        img.onerror = () => {
+          img.removeAttribute('src');
+          img.classList.add('hidden');
+          fallback.classList.remove('hidden');
+          showToast('Photo link could not load — try uploading it');
+        };
+        img.src = rawUrl;
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.remove('hidden');
+          fallback.classList.add('hidden');
+        }
       } else {
         img.removeAttribute('src');
         img.classList.add('hidden');
@@ -857,9 +883,7 @@
           requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-active')));
         } else {
           el.classList.remove('is-active');
-          setTimeout(() => {
-            if (!el.classList.contains('is-active')) el.classList.add('hidden');
-          }, 420);
+          el.classList.add('hidden');
         }
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1050,15 +1074,20 @@
     document.getElementById('editPhotoFile').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('Please choose an image file');
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         if (typeof reader.result === 'string') {
           config.photoUrl = reader.result;
           document.getElementById('editPhotoUrl').value = '';
           applyConfigToDOM();
-          showToast('Photo attached ♡');
+          showToast('Photo attached ♡ (save to keep)');
         }
       };
+      reader.onerror = () => showToast('Could not read that photo');
       reader.readAsDataURL(file);
     });
 
